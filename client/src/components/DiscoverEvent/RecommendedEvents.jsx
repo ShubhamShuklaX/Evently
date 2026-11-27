@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import EventCard from "./../EventCard";
+import { EventCardSkeleton } from "../skeletons/EventSkeletons";
 import { useBooking } from "../../context/BookingContext";
 
 const RecommendedEvents = () => {
-  const { events } = useBooking();
+  const { events, eventsLoading } = useBooking();
   return (
     <div className="border-t border-neutral-200 bg-white/40">
       <div className="w-full px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
@@ -16,10 +17,23 @@ const RecommendedEvents = () => {
             <ArrowRight size={16} />
           </button>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {events.slice(0, 4).map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
+        <div
+          role={eventsLoading ? "status" : undefined}
+          aria-busy={eventsLoading || undefined}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          {eventsLoading ? (
+            <>
+              <span className="sr-only">Loading recommended events...</span>
+              {[0, 1, 2, 3].map((idx) => (
+                <EventCardSkeleton key={idx} layout="grid" />
+              ))}
+            </>
+          ) : (
+            events.slice(0, 4).map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))
+          )}
         </div>
       </div>
     </div>

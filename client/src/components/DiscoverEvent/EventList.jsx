@@ -2,12 +2,12 @@ import {
   ArrowUpDown,
   LayoutGrid,
   List,
-  Loader2,
   AlertCircle,
   RotateCcw,
   Filter,
 } from "lucide-react";
 import EventCard from "./../EventCard";
+import { EventCardSkeleton } from "../skeletons/EventSkeletons";
 import { useState } from "react";
 import { useBooking } from "../../context/BookingContext";
 import Pagination from "../Pagination";
@@ -166,6 +166,8 @@ const EventList = ({
 
       {/* Events Grid/List Container */}
       <div
+        role={eventsLoading ? "status" : undefined}
+        aria-busy={eventsLoading || undefined}
         className={`mt-6 sm:mt-8 ${
           layout === "grid"
             ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6"
@@ -173,12 +175,12 @@ const EventList = ({
         }`}
       >
         {eventsLoading ? (
-          <div className="col-span-full py-24 flex flex-col items-center justify-center gap-3">
-            <Loader2 size={36} className="text-[#6365f1] animate-spin" />
-            <p className="text-neutral-500 font-medium text-sm animate-pulse">
-              Discovering upcoming events...
-            </p>
-          </div>
+          <>
+            <span className="sr-only">Discovering upcoming events...</span>
+            {Array.from({ length: layout === "grid" ? 8 : 5 }).map((_, idx) => (
+              <EventCardSkeleton key={idx} layout={layout} />
+            ))}
+          </>
         ) : eventsError ? (
           <div className="col-span-full py-20 flex flex-col items-center justify-center text-center px-4">
             <div className="w-14 h-14 bg-rose-50 border border-rose-100 rounded-2xl flex items-center justify-center mb-4 text-rose-500 shadow-sm">

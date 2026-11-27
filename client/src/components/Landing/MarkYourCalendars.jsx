@@ -1,10 +1,12 @@
 import { CalendarDays, MapPin, ArrowRight } from "lucide-react";
 import { useBooking } from "../../context/BookingContext";
+import { CalendarEventSkeleton } from "../skeletons/EventSkeletons";
 import { Link } from "react-router-dom";
 
 const MarkYourCalendars = ({ events: propEvents }) => {
-  const { events: contextEvents } = useBooking();
+  const { events: contextEvents, eventsLoading } = useBooking();
   const upcomingEvents = propEvents || contextEvents.slice(0, 2);
+  const showSkeleton = eventsLoading && upcomingEvents.length === 0;
 
   return (
     <div className="w-full px-4 sm:px-8 lg:px-15 xl:px-25 py-8 md:py-12">
@@ -27,8 +29,19 @@ const MarkYourCalendars = ({ events: propEvents }) => {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-        {upcomingEvents.map((event) => (
+      <div
+        role={showSkeleton ? "status" : undefined}
+        aria-busy={showSkeleton || undefined}
+        className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8"
+      >
+        {showSkeleton ? (
+          <>
+            <span className="sr-only">Loading upcoming events...</span>
+            <CalendarEventSkeleton />
+            <CalendarEventSkeleton />
+          </>
+        ) : (
+          upcomingEvents.map((event) => (
           <Link
             to={`/events/${event.id}/seats`}
             key={event.id || event.title}
@@ -74,7 +87,8 @@ const MarkYourCalendars = ({ events: propEvents }) => {
               </div>
             </div>
           </Link>
-        ))}
+          ))
+        )}
       </div>
     </div>
   );

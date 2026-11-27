@@ -9,7 +9,7 @@ import BookingCard from "../components/EventDetail/BookingCard";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useBooking } from "../context/BookingContext";
-import LoadingSpinner from "@/components/LoadingSpinner";
+import { EventDetailsSkeleton } from "@/components/skeletons/EventSkeletons";
 import NotFound from "./NotFound";
 import RecommendedEvents from "@/components/DiscoverEvent/RecommendedEvents";
 import { API_BASE } from "@/utils/api";
@@ -42,7 +42,7 @@ const EventDetail = () => {
   }, [id, setCurrentEvent]);
 
   if (loading) {
-    return <LoadingSpinner message="Loading event details..." />;
+    return <EventDetailsSkeleton />;
   }
   if (!event) {
     return <NotFound />;

@@ -6,7 +6,11 @@ import Sidebar from "../components/Organizer/Sidebar";
 import MetricsCards from "../components/Organizer/MetricsCards";
 import FinancialPerformance from "../components/Organizer/FinancialPerformance";
 import EventsTable from "../components/Organizer/MyEvents/EventsTable";
-import { Download, Plus, Loader2 } from "lucide-react";
+import {
+  MetricsCardsSkeleton,
+  EventsTableSkeleton,
+} from "../components/skeletons/EventSkeletons";
+import { Download, Plus } from "lucide-react";
 import { API_BASE } from "../utils/api";
 import { useToast } from "../context/ToastContext";
 
@@ -144,12 +148,7 @@ const OrganizerDashboard = () => {
           </div>
 
           {loading ? (
-            <div className="bg-white border border-neutral-200 rounded-2xl p-10 sm:p-16 flex flex-col items-center justify-center gap-3 mb-10">
-              <Loader2 className="w-8 h-8 text-[#6365f1] animate-spin" />
-              <p className="text-sm font-medium text-neutral-500">
-                Fetching performance metrics...
-              </p>
-            </div>
+            <MetricsCardsSkeleton />
           ) : (
             <MetricsCards myEvents={myEvents} />
           )}
@@ -185,10 +184,14 @@ const OrganizerDashboard = () => {
             <FinancialPerformance myEvents={myEvents} />
           ) : (
             <div className="mb-8">
-              <EventsTable
-                myEvents={myEvents}
-                onDeleteEvent={handleDeleteEvent}
-              />
+              {loading ? (
+                <EventsTableSkeleton rows={5} />
+              ) : (
+                <EventsTable
+                  myEvents={myEvents}
+                  onDeleteEvent={handleDeleteEvent}
+                />
+              )}
             </div>
           )}
         </main>

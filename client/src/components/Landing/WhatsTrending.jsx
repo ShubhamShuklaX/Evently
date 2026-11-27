@@ -1,13 +1,15 @@
 import { TrendingUp, CalendarDays, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useBooking } from "../../context/BookingContext";
+import { TrendingEventSkeleton } from "../skeletons/EventSkeletons";
 
 const WhatsTrending = ({ events: propEvents }) => {
-  const { events: contextEvents } = useBooking();
+  const { events: contextEvents, eventsLoading } = useBooking();
   const trendingEvents =
     propEvents && propEvents.length > 0
       ? propEvents
       : contextEvents.slice(0, 2);
+  const showSkeleton = eventsLoading && trendingEvents.length === 0;
 
   return (
     <div className="bg-[#1D1F23]">
@@ -31,8 +33,19 @@ const WhatsTrending = ({ events: propEvents }) => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {trendingEvents.map((event) => (
+        <div
+          role={showSkeleton ? "status" : undefined}
+          aria-busy={showSkeleton || undefined}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        >
+          {showSkeleton ? (
+            <>
+              <span className="sr-only">Loading trending events...</span>
+              <TrendingEventSkeleton />
+              <TrendingEventSkeleton />
+            </>
+          ) : (
+            trendingEvents.map((event) => (
             <Link
               to={event.id ? `/events/${event.id}/seats` : "/events"}
               key={event.id || event.title}
@@ -69,7 +82,8 @@ const WhatsTrending = ({ events: propEvents }) => {
                 </span>
               </div>
             </Link>
-          ))}
+            ))
+          )}
         </div>
       </div>
     </div>

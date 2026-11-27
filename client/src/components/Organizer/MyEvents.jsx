@@ -7,7 +7,7 @@ import MyEventsFilters from "../../components/Organizer/MyEvents/MyEventsFilters
 import EventsTable from "../../components/Organizer/MyEvents/EventsTable";
 import Sidebar from "./Sidebar";
 import { API_BASE } from "../../utils/api";
-import { Loader2 } from "lucide-react";
+import { EventsTableSkeleton } from "../skeletons/EventSkeletons";
 
 const EventsManagement = () => {
   const [myEvents, setMyEvents] = useState([]);
@@ -115,12 +115,7 @@ const EventsManagement = () => {
           />
 
           {loading ? (
-            <div className="bg-white border border-neutral-200 rounded-2xl p-16 flex flex-col items-center justify-center gap-3">
-              <Loader2 className="w-8 h-8 text-[#6365f1] animate-spin" />
-              <p className="text-sm font-medium text-neutral-500">
-                Loading your events...
-              </p>
-            </div>
+            <EventsTableSkeleton rows={5} />
           ) : (
             <EventsTable
               myEvents={filteredEvents}

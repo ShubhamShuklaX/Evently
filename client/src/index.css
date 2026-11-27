@@ -22,3 +22,48 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-bone,
+.skeleton-bone-dark {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-bone::after,
+  .skeleton-bone-dark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+    pointer-events: none;
+  }
+
+  .skeleton-bone::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 100%
+    );
+  }
+
+  .skeleton-bone-dark::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+  }
+}

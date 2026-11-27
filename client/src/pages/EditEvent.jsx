@@ -18,6 +18,7 @@ import {
 import { API_BASE } from "../utils/api";
 import { useBooking } from "../context/BookingContext";
 import { useToast } from "../context/ToastContext";
+import { EditEventSkeleton } from "../components/skeletons/EventSkeletons";
 
 const categories = [
   { value: "music", label: "Music & Concerts" },
@@ -238,18 +239,7 @@ const EditEvent = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#F6F7F9] font-sans flex flex-col">
-        <Header />
-        <div className="flex-1 flex flex-col items-center justify-center p-8 gap-3">
-          <Loader2 className="w-10 h-10 text-[#6365f1] animate-spin" />
-          <p className="text-neutral-500 font-medium">
-            Loading event details...
-          </p>
-        </div>
-        <Footer />
-      </div>
-    );
+    return <EditEventSkeleton />;
   }
 
   return (

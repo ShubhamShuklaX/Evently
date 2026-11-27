@@ -1,5 +1,6 @@
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import EventCard from "../EventCard";
+import { EventCardSkeleton } from "../skeletons/EventSkeletons";
 import { Link } from "react-router-dom";
 import { useBooking } from "../../context/BookingContext";
 
@@ -24,12 +25,20 @@ const FeaturedEvents = () => {
           <ArrowRight size={16} />
         </Link>
       </div>
-      <div className="flex no-scrollbar scroll-smooth gap-4 sm:gap-6 mt-6 sm:mt-8 overflow-x-auto pt-2 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div
+        role={eventsLoading ? "status" : undefined}
+        aria-busy={eventsLoading || undefined}
+        className="flex no-scrollbar scroll-smooth gap-4 sm:gap-6 mt-6 sm:mt-8 overflow-x-auto pt-2 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0"
+      >
         {eventsLoading ? (
-          <div className="w-full py-16 flex flex-col items-center justify-center gap-2">
-            <Loader2 size={30} className="animate-spin text-[#6365f1]" />
-            <p className="text-neutral-400 text-sm">Loading featured events...</p>
-          </div>
+          <>
+            <span className="sr-only">Loading featured events...</span>
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={idx} className="w-72 sm:w-80 shrink-0">
+                <EventCardSkeleton layout="grid" />
+              </div>
+            ))}
+          </>
         ) : (
           events.slice(0, 8).map((event) => (
             <div key={event.id} className="w-72 sm:w-80 shrink-0">

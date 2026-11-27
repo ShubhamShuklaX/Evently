@@ -1,9 +1,10 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useBooking } from "../../context/BookingContext";
+import { RecommendedCardSkeleton } from "../skeletons/EventSkeletons";
 
 const RecommendedEvents = () => {
-  const { events } = useBooking();
+  const { events, eventsLoading } = useBooking();
   const displayEvents = events.slice(0, 4);
 
   return (
@@ -29,37 +30,50 @@ const RecommendedEvents = () => {
         </div>
 
         {/* 2. RESPONSIVE EVENT GRID (1 col mobile, 2 col tablet, 4 col desktop) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {displayEvents.map((event) => (
-            <Link
-              to={`/events/${event.id}`}
-              key={event.id}
-              className="group cursor-pointer block"
-            >
-              {/* Image Container with hover zoom effect */}
-              <div className="w-full h-64 rounded-2xl overflow-hidden mb-4 bg-neutral-100">
-                <img
-                  src={event.img}
-                  alt={event.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  // Fallback to an Unsplash image if local image isn't found
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src =
-                      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&q=80&w=400";
-                  }}
-                />
-              </div>
+        <div
+          role={eventsLoading ? "status" : undefined}
+          aria-busy={eventsLoading || undefined}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          {eventsLoading ? (
+            <>
+              <span className="sr-only">Loading recommended events...</span>
+              {[0, 1, 2, 3].map((idx) => (
+                <RecommendedCardSkeleton key={idx} />
+              ))}
+            </>
+          ) : (
+            displayEvents.map((event) => (
+              <Link
+                to={`/events/${event.id}`}
+                key={event.id}
+                className="group cursor-pointer block"
+              >
+                {/* Image Container with hover zoom effect */}
+                <div className="w-full h-64 rounded-2xl overflow-hidden mb-4 bg-neutral-100">
+                  <img
+                    src={event.img}
+                    alt={event.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    // Fallback to an Unsplash image if local image isn't found
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src =
+                        "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&q=80&w=400";
+                    }}
+                  />
+                </div>
 
-              {/* Text */}
-              <h3 className="font-bold text-[#1D1F23] text-lg mb-1 group-hover:text-[#6365f1] transition-colors truncate">
-                {event.title}
-              </h3>
-              <p className="text-sm font-medium text-neutral-500">
-                From ₹{event.price}
-              </p>
-            </Link>
-          ))}
+                {/* Text */}
+                <h3 className="font-bold text-[#1D1F23] text-lg mb-1 group-hover:text-[#6365f1] transition-colors truncate">
+                  {event.title}
+                </h3>
+                <p className="text-sm font-medium text-neutral-500">
+                  From ₹{event.price}
+                </p>
+              </Link>
+            ))
+          )}
         </div>
       </div>
     </section>

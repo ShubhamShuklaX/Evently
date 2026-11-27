@@ -9,7 +9,7 @@ import BookingSummary from "./../components/SeatSelection/BookingSummary";
 import Header from "./../components/Header";
 import Footer from "./../components/Footer";
 import SeatSelectionBar from "./../components/SeatSelection/SeatSelectionBar";
-import LoadingSpinner from "../components/LoadingSpinner";
+import { SeatSelectionSkeleton } from "../components/skeletons/EventSkeletons";
 
 const SeatSelection = () => {
   const { id } = useParams();
@@ -53,18 +53,7 @@ const SeatSelection = () => {
   }, [id, currentEvent?.id, getEventById, setCurrentEvent, setSelectedSeats]);
 
   if (!activeEvent) {
-    return (
-      <div className="min-h-screen bg-[#F8F9FB] flex flex-col font-sans">
-        <Header />
-        <div className="flex-1 flex items-center justify-center">
-          <LoadingSpinner
-            message="Loading interactive seating map..."
-            fullScreen={false}
-          />
-        </div>
-        <Footer />
-      </div>
-    );
+    return <SeatSelectionSkeleton />;
   }
 
   return (
