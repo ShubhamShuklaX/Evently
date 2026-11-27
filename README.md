@@ -21,6 +21,16 @@ The core engineering focus is **correctness under contention**: when multiple us
 
 ---
 
+## Demo
+
+<video src="./workflow.mp4" controls width="100%" muted playsinline>
+  Your browser does not support embedded video. <a href="./workflow.mp4">Watch workflow.mp4</a>
+</video>
+
+> **Walkthrough video:** [workflow.mp4](./workflow.mp4)
+
+---
+
 ## System Architecture
 
 ### Booking Flow
