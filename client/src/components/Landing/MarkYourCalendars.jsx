@@ -1,10 +1,12 @@
 import { CalendarDays, MapPin, ArrowRight } from "lucide-react";
 import { useBooking } from "../../context/BookingContext";
 import { CalendarEventSkeleton } from "../skeletons/EventSkeletons";
+import EventsStateFallback from "../EventsStateFallback";
 import { Link } from "react-router-dom";
 
 const MarkYourCalendars = ({ events: propEvents }) => {
-  const { events: contextEvents, eventsLoading } = useBooking();
+  const { events: contextEvents, eventsLoading, eventsError, fetchEvents } =
+    useBooking();
   const upcomingEvents = propEvents || contextEvents.slice(0, 2);
   const showSkeleton = eventsLoading && upcomingEvents.length === 0;
 
@@ -40,6 +42,15 @@ const MarkYourCalendars = ({ events: propEvents }) => {
             <CalendarEventSkeleton />
             <CalendarEventSkeleton />
           </>
+        ) : upcomingEvents.length === 0 ? (
+          <div className="col-span-full">
+            <EventsStateFallback
+              error={eventsError}
+              onRetry={fetchEvents}
+              emptyTitle="No upcoming events yet"
+              emptyDescription="Check back soon for new dates on the calendar."
+            />
+          </div>
         ) : (
           upcomingEvents.map((event) => (
           <Link

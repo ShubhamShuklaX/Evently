@@ -2,9 +2,11 @@ import { TrendingUp, CalendarDays, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useBooking } from "../../context/BookingContext";
 import { TrendingEventSkeleton } from "../skeletons/EventSkeletons";
+import EventsStateFallback from "../EventsStateFallback";
 
 const WhatsTrending = ({ events: propEvents }) => {
-  const { events: contextEvents, eventsLoading } = useBooking();
+  const { events: contextEvents, eventsLoading, eventsError, fetchEvents } =
+    useBooking();
   const trendingEvents =
     propEvents && propEvents.length > 0
       ? propEvents
@@ -44,6 +46,16 @@ const WhatsTrending = ({ events: propEvents }) => {
               <TrendingEventSkeleton />
               <TrendingEventSkeleton />
             </>
+          ) : trendingEvents.length === 0 ? (
+            <div className="col-span-full">
+              <EventsStateFallback
+                dark
+                error={eventsError}
+                onRetry={fetchEvents}
+                emptyTitle="No trending events yet"
+                emptyDescription="Explore all categories to discover upcoming shows."
+              />
+            </div>
           ) : (
             trendingEvents.map((event) => (
             <Link

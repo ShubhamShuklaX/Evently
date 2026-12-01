@@ -1,11 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import EventCard from "../EventCard";
 import { EventCardSkeleton } from "../skeletons/EventSkeletons";
+import EventsStateFallback from "../EventsStateFallback";
 import { Link } from "react-router-dom";
 import { useBooking } from "../../context/BookingContext";
 
 const FeaturedEvents = () => {
-  const { events, eventsLoading } = useBooking();
+  const { events, eventsLoading, eventsError, fetchEvents } = useBooking();
   return (
     <div className="w-full px-4 sm:px-8 lg:px-15 xl:px-25 py-8 sm:py-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -25,28 +26,32 @@ const FeaturedEvents = () => {
           <ArrowRight size={16} />
         </Link>
       </div>
-      <div
-        role={eventsLoading ? "status" : undefined}
-        aria-busy={eventsLoading || undefined}
-        className="flex no-scrollbar scroll-smooth gap-4 sm:gap-6 mt-6 sm:mt-8 overflow-x-auto pt-2 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0"
-      >
-        {eventsLoading ? (
-          <>
-            <span className="sr-only">Loading featured events...</span>
-            {[0, 1, 2, 3].map((idx) => (
-              <div key={idx} className="w-72 sm:w-80 shrink-0">
-                <EventCardSkeleton layout="grid" />
-              </div>
-            ))}
-          </>
-        ) : (
-          events.slice(0, 8).map((event) => (
+      {eventsLoading ? (
+        <div
+          role="status"
+          aria-busy="true"
+          className="flex no-scrollbar scroll-smooth gap-4 sm:gap-6 mt-6 sm:mt-8 overflow-x-auto pt-2 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0"
+        >
+          <span className="sr-only">Loading featured events...</span>
+          {[0, 1, 2, 3].map((idx) => (
+            <div key={idx} className="w-72 sm:w-80 shrink-0">
+              <EventCardSkeleton layout="grid" />
+            </div>
+          ))}
+        </div>
+      ) : events.length === 0 ? (
+        <div className="mt-6 sm:mt-8">
+          <EventsStateFallback error={eventsError} onRetry={fetchEvents} />
+        </div>
+      ) : (
+        <div className="flex no-scrollbar scroll-smooth gap-4 sm:gap-6 mt-6 sm:mt-8 overflow-x-auto pt-2 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
+          {events.slice(0, 8).map((event) => (
             <div key={event.id} className="w-72 sm:w-80 shrink-0">
               <EventCard event={event} />
             </div>
-          ))
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

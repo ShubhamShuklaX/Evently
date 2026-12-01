@@ -1,10 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import EventCard from "./../EventCard";
 import { EventCardSkeleton } from "../skeletons/EventSkeletons";
+import EventsStateFallback from "../EventsStateFallback";
 import { useBooking } from "../../context/BookingContext";
 
 const RecommendedEvents = () => {
-  const { events, eventsLoading } = useBooking();
+  const { events, eventsLoading, eventsError, fetchEvents } = useBooking();
   return (
     <div className="border-t border-neutral-200 bg-white/40">
       <div className="w-full px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
@@ -29,6 +30,10 @@ const RecommendedEvents = () => {
                 <EventCardSkeleton key={idx} layout="grid" />
               ))}
             </>
+          ) : events.length === 0 ? (
+            <div className="col-span-full">
+              <EventsStateFallback error={eventsError} onRetry={fetchEvents} />
+            </div>
           ) : (
             events.slice(0, 4).map((event) => (
               <EventCard key={event.id} event={event} />

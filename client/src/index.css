@@ -67,3 +67,25 @@ body {
     );
   }
 }
+
+/* Expo Slider (SwiperJS hero presentation) */
+.hero-expo-swiper .swiper-slide {
+  overflow: visible;
+}
+
+.hero-expo-card,
+.hero-expo-image,
+.hero-expo-content {
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-expo-card,
+  .hero-expo-image,
+  .hero-expo-content {
+    transform: none !important;
+    transition-property: opacity;
+  }
+}

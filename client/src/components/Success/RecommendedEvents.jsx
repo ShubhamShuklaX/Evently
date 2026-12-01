@@ -2,9 +2,10 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useBooking } from "../../context/BookingContext";
 import { RecommendedCardSkeleton } from "../skeletons/EventSkeletons";
+import EventsStateFallback from "../EventsStateFallback";
 
 const RecommendedEvents = () => {
-  const { events, eventsLoading } = useBooking();
+  const { events, eventsLoading, eventsError, fetchEvents } = useBooking();
   const displayEvents = events.slice(0, 4);
 
   return (
@@ -42,6 +43,10 @@ const RecommendedEvents = () => {
                 <RecommendedCardSkeleton key={idx} />
               ))}
             </>
+          ) : displayEvents.length === 0 ? (
+            <div className="col-span-full">
+              <EventsStateFallback error={eventsError} onRetry={fetchEvents} />
+            </div>
           ) : (
             displayEvents.map((event) => (
               <Link
