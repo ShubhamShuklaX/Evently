@@ -10,10 +10,9 @@ import { useBooking } from "../../context/BookingContext";
 const SWIPER_MODULES = [Autoplay, Keyboard, A11y];
 
 const SWIPER_BREAKPOINTS = {
-  0: { slidesPerView: 1.08, spaceBetween: 12 },
-  640: { slidesPerView: 1.2, spaceBetween: 18 },
-  1024: { slidesPerView: 1.32, spaceBetween: 24 },
-  1440: { slidesPerView: 1.42, spaceBetween: 28 },
+  0: { slidesPerView: 1, spaceBetween: 16 },
+  640: { slidesPerView: 1, spaceBetween: 20 },
+  1024: { slidesPerView: 1, spaceBetween: 24 },
 };
 
 const SWIPER_KEYBOARD = { enabled: true };
@@ -159,8 +158,8 @@ const HeroSection = () => {
   const applyExpoTransforms = useCallback((swiper) => {
     if (!swiper?.slides) return;
 
-    for (let i = 0; i < swiper.slides.length; i += 1) {
-      const slideEl = swiper.slides[i];
+    for (const element of swiper.slides) {
+      const slideEl = element;
       const rawProgress = slideEl.progress ?? 0;
       const clamped = Math.max(-1.5, Math.min(1.5, rawProgress));
       const absProgress = Math.min(1, Math.abs(clamped));
@@ -195,8 +194,8 @@ const HeroSection = () => {
   const applyExpoTransition = useCallback((swiper, duration) => {
     if (!swiper?.slides) return;
 
-    for (let i = 0; i < swiper.slides.length; i += 1) {
-      const slideEl = swiper.slides[i];
+    for (const element of swiper.slides) {
+      const slideEl = element;
       const targets = slideEl.querySelectorAll(
         ".hero-expo-card, .hero-expo-image, .hero-expo-content",
       );
@@ -237,7 +236,7 @@ const HeroSection = () => {
           <div className="absolute inset-0 bg-linear-to-b from-black/25 via-black/15 to-[#0D0F14]/75" />
         </div>
 
-        <div className="relative z-10 w-full">
+        <div className="relative z-10 w-full max-w-[1540px] mx-auto px-3 sm:px-6 lg:px-10">
           <Swiper
             key={hasLiveSlides ? "live-expo" : "fallback-expo"}
             modules={SWIPER_MODULES}
@@ -257,11 +256,11 @@ const HeroSection = () => {
             keyboard={SWIPER_KEYBOARD}
             autoplay={prefersReducedMotion ? false : SWIPER_AUTOPLAY}
             breakpoints={SWIPER_BREAKPOINTS}
-            className="hero-expo-swiper w-full"
+            className="hero-expo-swiper w-full rounded-2xl sm:rounded-3xl"
           >
             {slides.map((slide, index) => (
               <SwiperSlide key={slide.id}>
-                <div className="hero-expo-card relative w-full h-[370px] sm:h-[410px] lg:h-[435px] xl:h-[465px] 2xl:h-[510px] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#1D1F23] shadow-2xl shadow-black/60 ring-1 ring-white/15 flex items-center">
+                <div className="hero-expo-card relative w-full h-[clamp(400px,calc(100svh-185px),640px)] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#1D1F23] shadow-2xl shadow-black/60 ring-1 ring-white/15 flex items-center">
                   <img
                     src={slide.img}
                     alt={
@@ -281,7 +280,7 @@ const HeroSection = () => {
 
                   <div className="absolute inset-0 bg-linear-to-r from-[#111318]/95 via-black/65 to-black/20" />
 
-                  <div className="hero-expo-content relative z-10 w-full px-5 sm:px-10 lg:px-14 py-8 sm:py-10 flex flex-col justify-center">
+                  <div className="hero-expo-content relative z-10 w-full px-5 sm:px-20 lg:px-24 py-8 sm:py-10 flex flex-col justify-center">
                     <div className="text-white flex flex-col gap-3 sm:gap-4 max-w-2xl">
                       <span className="px-3 bg-indigo-800/85 border border-indigo-400/25 rounded-full w-fit h-7 sm:h-8 inline-flex items-center justify-center text-xs sm:text-sm font-medium text-indigo-100">
                         {slide.badge}
@@ -398,7 +397,7 @@ const HeroSection = () => {
             type="button"
             aria-label="Previous slide"
             onClick={() => swiperRef.current?.slidePrev()}
-            className="hidden sm:flex items-center justify-center absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-indigo-600 hover:border-indigo-500 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 transition-[transform,background-color,border-color] duration-150 ease-out cursor-pointer"
+            className="hidden sm:flex items-center justify-center absolute left-9 lg:left-14 top-1/2 -translate-y-1/2 z-20 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white hover:bg-indigo-600 hover:border-indigo-500 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 transition-[transform,background-color,border-color] duration-150 ease-out cursor-pointer"
           >
             <ChevronLeft size={20} />
           </button>
@@ -407,7 +406,7 @@ const HeroSection = () => {
             type="button"
             aria-label="Next slide"
             onClick={() => swiperRef.current?.slideNext()}
-            className="hidden sm:flex items-center justify-center absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-indigo-600 hover:border-indigo-500 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 transition-[transform,background-color,border-color] duration-150 ease-out cursor-pointer"
+            className="hidden sm:flex items-center justify-center absolute right-9 lg:right-14 top-1/2 -translate-y-1/2 z-20 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white hover:bg-indigo-600 hover:border-indigo-500 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 transition-[transform,background-color,border-color] duration-150 ease-out cursor-pointer"
           >
             <ChevronRight size={20} />
           </button>
